@@ -68,7 +68,8 @@ export const againstRules = (
           .forEach((agreement) =>
             endAgreement(game, agreement, {
               brokenBy: null,
-              reason: 'defeated',
+              // Not `defeated`, which is one of the two themselves.
+              reason: 'enemy-defeated',
             })
           )
       )

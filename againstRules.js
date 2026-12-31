@@ -35,7 +35,8 @@ const againstRules = (prefix, game, Kind) => {
             .filter((agreement) => (0, against_1.againstIn)(agreement, Kind) === player)
             .forEach((agreement) => (0, agreeing_1.endAgreement)(game, agreement, {
             brokenBy: null,
-            reason: 'defeated',
+            // Not `defeated`, which is one of the two themselves.
+            reason: 'enemy-defeated',
         })))),
     ];
 };
