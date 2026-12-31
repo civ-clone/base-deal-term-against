@@ -192,6 +192,25 @@ describe('AgainstTerm', (): void => {
     ).equal(null);
   });
 
+  it('has each kind apart, in a game with several', async (): Promise<void> => {
+    const { game, one, two, three, pact } = setUp(),
+      ids = (prefix: string): string[] =>
+        againstRules(prefix, game, OtherPactTerm).map((rule) => rule.id()!);
+
+    expect(ids('other').every((id) => id.startsWith('other:'))).equal(true);
+    game.rules.register(...againstRules('other', game, OtherPactTerm));
+    await carryOut(pact(one, two, three), game.rules);
+
+    expect(areAgainst(game, PactTerm, one, two, three)).equal(true);
+    expect(areAgainst(game, OtherPactTerm, one, two, three)).equal(false);
+  });
+
+  it('tells whom it is against to whoever is sent it', (): void => {
+    const { one, two, three } = setUp();
+
+    expect(new PactTerm(one, two, three).keys()).include('against');
+  });
+
   it('is known to a saved game', (): void => {
     expect(setUp().game.classes.get('PactTerm')).equal(PactTerm);
   });

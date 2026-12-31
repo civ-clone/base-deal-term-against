@@ -8,7 +8,8 @@ kind is a package with a class of its own, such as
 - `AgainstTerm` is the class to extend. Both sign it, as they do any treaty, so a deal has it from each of them, against
   the same player, or not at all.
 - `againstRules(prefix, game, Kind)` gives its rules: it can be against anybody else in the game, once each, and it ends,
-  broken by nobody (`enemy-defeated`), as whoever it is against is defeated. The kind's own package registers them, and its class.
+  broken by nobody (`enemy-defeated`), as whoever it is against is defeated. The kind's own package registers them, and
+  its class.
 - `areAgainst(game, Kind, player, other, third)` says whether two have one with each other, `agreementsAgainst(game, Kind,
   player, third)` gives the agreements a player is in against somebody, and `againstIn(agreement, Kind)` whom one is
   against. Both players stay bound until the agreement ends, whoever's turns are up first.
